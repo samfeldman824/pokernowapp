@@ -1,0 +1,31 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Table {
+  id         String        @id @default(uuid())
+  name       String
+  maxPlayers Int
+  smallBlind Int
+  bigBlind   Int
+  minBuyIn   Int
+  maxBuyIn   Int
+  createdAt  DateTime      @default(now())
+  hands      HandHistory[]
+}
+
+model HandHistory {
+  id         String   @id @default(uuid())
+  tableId    String
+  table      Table    @relation(fields: [tableId], references: [id])
+  handNumber Int
+  snapshots  Json
+  winnerName String
+  potAmount  Int
+  createdAt  DateTime @default(now())
+}
